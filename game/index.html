@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whisker Wheels — Hutong Grand Prix</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<!-- ======== HUD (race) ======== -->
+<div id="hud" class="hidden">
+  <div id="hud-top-left">
+    <div id="lap-box"><span class="hud-label">LAP 圈</span><span id="lap-num">1/3</span></div>
+    <div id="time-box"><span class="hud-label">TIME</span><span id="race-time">0:00.0</span><span id="best-lap"></span></div>
+  </div>
+  <div id="hud-top-right">
+    <canvas id="minimap" width="220" height="160"></canvas>
+    <ol id="standings"></ol>
+  </div>
+  <div id="hud-bottom-left">
+    <div id="item-slot"><canvas id="item-icon" width="72" height="72"></canvas><div id="item-name">—</div></div>
+    <div id="item-hint">SPACE 道具</div>
+  </div>
+  <div id="hud-bottom-right">
+    <div id="pos-box"><span id="pos-num">8</span><span id="pos-suffix">th</span></div>
+    <div id="speed-box"><span id="speed-num">0</span><span class="hud-label"> km/h</span></div>
+  </div>
+  <div id="center-msg" class="hidden"></div>
+  <div id="toast" class="hidden"></div>
+</div>
+
+<!-- ======== Selection screen: long sliding flip-card strips ======== -->
+<div id="select-screen">
+  <header id="title-block">
+    <h1>WHISKER&nbsp;WHEELS</h1>
+    <p class="subtitle">Hutong Grand Prix · 胡同大奖赛 — 8 cats, 3 laps, one very smug winner</p>
+  </header>
+
+  <section class="strip-section">
+    <div class="strip-head"><span class="strip-step">1</span><h2>Choose your driver <span class="zh">选车手（拖动 / 滚轮 / ← →）</span></h2></div>
+    <div class="strip-viewport" id="driver-strip"><div class="strip-track"></div></div>
+  </section>
+
+  <section class="strip-section">
+    <div class="strip-head"><span class="strip-step">2</span><h2>Choose your track <span class="zh">选赛道</span></h2></div>
+    <div class="strip-viewport" id="track-strip"><div class="strip-track"></div></div>
+  </section>
+
+  <footer id="select-footer">
+    <div id="controls-help">
+      <span><b>W A S D / ←↑↓→</b> drive 开车</span>
+      <span><b>SPACE</b> use item 用道具</span>
+      <span><b>SHIFT</b> drift 漂移</span>
+      <span><b>R</b> back on track 回赛道</span>
+      <span><b>P</b> pause · <b>M</b> mute</span>
+    </div>
+    <button id="start-btn">START RACE 开始比赛</button>
+  </footer>
+</div>
+
+<!-- ======== Results ======== -->
+<div id="results" class="hidden">
+  <div id="results-card">
+    <h2 id="results-title">FINISH!</h2>
+    <p id="results-sub"></p>
+    <ol id="results-list"></ol>
+    <div id="results-buttons">
+      <button id="again-btn">RACE AGAIN 再来一局</button>
+      <button id="change-btn" class="secondary">CHANGE DRIVER 换车手</button>
+    </div>
+  </div>
+</div>
+
+<div id="pause-overlay" class="hidden"><div>PAUSED 已暂停<p>P 继续 · R 回赛道 · ESC 选车</p></div></div>
+
+<script src="src/data.js"></script>
+<script src="src/track.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/kart.js"></script>
+<script src="src/world.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
